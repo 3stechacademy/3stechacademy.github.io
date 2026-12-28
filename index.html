@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3S Tech &amp; Academy — Software Products &amp; Training</title>
+  <meta name="description" content="Ready-to-use web and app software products and practical development training by 3S Tech &amp; Academy, Chennai." />
+  <!-- Inside <header> (visible logo with zoom so it doesn't look small) -->
+  <link rel="icon" type="image/png" href="logo/3s-favicon.png" />
+  <style>
+    :root {
+      --blue: #1e3a8a;
+      --blue-dark: #14265c;
+      --gold: #d97706;
+      --gold-soft: #f3d299;
+      --gold-pale: #fdf6e9;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --success-bg: #ecfdf5;
+      --success-text: #065f46;
+      --success-border: #a7f3d0;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    .container {
+      width: min(1100px, 92%);
+      margin: 0 auto;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 12px 0;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand img {
+      height: 44px;
+      width: 44px;
+      object-fit: contain;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      padding: 2px;
+    }
+
+    .brand-fallback {
+      display: none;
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: var(--blue);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 1.05rem;
+      align-items: center;
+      justify-content: center;
+      border-bottom: 3px solid var(--gold-soft);
+    }
+
+    .brand-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--blue);
+      line-height: 1.15;
+    }
+
+    .brand-sub {
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    nav a:hover { color: var(--blue); }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 0.93rem;
+      font-weight: 700;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background 0.18s ease, transform 0.12s ease;
+    }
+
+    .btn:active { transform: translateY(1px); }
+
+    .btn-primary {
+      background: var(--blue);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover { background: var(--blue-dark); }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
+      color: #ffffff;
+    }
+
+    .btn-gold:hover { filter: brightness(1.06); }
+
+    .btn-outline {
+      background: transparent;
+      border-color: rgba(255, 255, 255, 0.55);
+      color: #ffffff;
+    }
+
+    .btn-outline:hover { background: rgba(255, 255, 255, 0.1); }
+
+    .btn-light {
+      background: #ffffff;
+      border-color: #cbd5e1;
+      color: var(--text);
+    }
+
+    .btn-light:hover { border-color: var(--blue); color: var(--blue); }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, var(--blue) 0%, var(--blue-dark) 100%);
+      color: #ffffff;
+      padding: 64px 0 58px;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 5px 13px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #fef3c7;
+      background: rgba(243, 210, 153, 0.16);
+      border: 1px solid rgba(243, 210, 153, 0.5);
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.85rem, 3.6vw, 2.7rem);
+      line-height: 1.2;
+      max-width: 740px;
+      margin-bottom: 14px;
+    }
+
+    .hero p {
+      color: #dbeafe;
+      max-width: 640px;
+      margin-bottom: 26px;
+      font-size: 1rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* Sections */
+    section { padding: 54px 0; }
+
+    section.alt {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .section-title {
+      font-size: 1.65rem;
+      color: var(--blue);
+      margin-bottom: 6px;
+    }
+
+    .section-sub {
+      color: var(--muted);
+      max-width: 620px;
+      font-size: 0.96rem;
+    }
+
+    /* Filter tabs */
+    .filters {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      background: var(--blue);
+      color: #ffffff;
+      border-color: var(--blue);
+    }
+
+    /* Product & Training Cards */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--blue);
+      border-radius: 12px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+    }
+
+    .card.training { border-top-color: var(--gold); }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: #eff6ff;
+      color: var(--blue);
+    }
+
+    .tag.gold {
+      background: var(--gold-pale);
+      color: #92400e;
+    }
+
+    .status {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .card h3 {
+      font-size: 1.12rem;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    .card p {
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .card ul {
+      padding-left: 18px;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .card li { margin-bottom: 4px; }
+
+    .card-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .price {
+      font-weight: 800;
+      font-size: 0.96rem;
+      color: var(--blue);
+    }
+
+    /* Enquiry section */
+    .enquiry-layout {
+      display: grid;
+      grid-template-columns: minmax(260px, 0.9fr) minmax(300px, 1.3fr);
+      gap: 28px;
+      align-items: start;
+    }
+
+    @media (max-width: 780px) {
+      .enquiry-layout { grid-template-columns: 1fr; }
+    }
+
+    .info-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--gold-soft);
+      border-radius: 12px;
+      padding: 22px;
+      display: grid;
+      gap: 12px;
+      font-size: 0.94rem;
+    }
+
+    .info-box strong { color: var(--blue); }
+
+    form {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      display: grid;
+      gap: 14px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    @media (max-width: 560px) {
+      .form-row { grid-template-columns: 1fr; }
+    }
+
+    label {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 5px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font: inherit;
+      font-size: 0.94rem;
+      background: #ffffff;
+      color: var(--text);
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: 2px solid rgba(30, 58, 138, 0.18);
+      border-color: var(--blue);
+    }
+
+    .form-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .notice {
+      display: none;
+      padding: 12px 14px;
+      border-radius: 8px;
+      background: var(--success-bg);
+      color: var(--success-text);
+      border: 1px solid var(--success-border);
+      font-size: 0.9rem;
+    }
+
+    .notice.show { display: block; }
+
+    footer {
+      background: var(--blue-dark);
+      color: #cbd5e1;
+      padding: 24px 0;
+      text-align: center;
+      font-size: 0.88rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-bar">
+      <a href="#top" class="brand">
+      <span style="width: 56px; height: 56px; display: inline-flex; align-items: center; justify-content: center; overflow: hidden; border-radius: 10px; flex-shrink: 0;">
+        <img
+          src="logo/3s-favicon.png"
+          alt="3S Tech &amp; Academy Logo"
+          style="width: 50%; height: 50%; max-width: none; object-fit: cover; object-position: 50% 42%; transform: scale(2.5); mix-blend-mode: multiply;"
+          onerror="this.parentElement.style.display='none'; document.getElementById('logoFallback').style.display='flex';"
+        />
+      </span>
+        <span id="logoFallback" class="brand-fallback">3S</span>
+        <span>
+          <span class="brand-title" style="display:block;">3S Tech &amp; Academy</span>
+          <span class="brand-sub">Software Products &amp; Training</span>
+        </span>
+      </a>
+      <nav>
+        <a href="#products">Products</a>
+        <a href="#training">Training</a>
+        <a href="#enquiry">Enquiry</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <span class="pill">Chennai, Tamil Nadu &bull; Ready Software &amp; Hands-On Training</span>
+        <h1>Ready-to-Deploy Web &amp; App Software Built for Daily Work</h1>
+        <p>Buy ready software products with setup and onboarding included. If an existing product does not match your exact workflow, we customize it or train you to build and run your own.</p>
+        <div class="hero-actions">
+          <a href="#products" class="btn btn-gold">Browse Products</a>
+          <a href="#enquiry" class="btn btn-outline">Send an Enquiry</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="products">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Software Products</h2>
+            <p class="section-sub">Click any product to pre-fill the enquiry form with its name for pricing, demo access, or customization.</p>
+          </div>
+          <div class="filters" id="filterBar">
+            <button type="button" class="filter-btn active" data-category="All">All</button>
+            <button type="button" class="filter-btn" data-category="Web App">Web App</button>
+            <button type="button" class="filter-btn" data-category="Business Tool">Business Tool</button>
+            <button type="button" class="filter-btn" data-category="Coming Soon">Coming Soon</button>
+          </div>
+        </div>
+        <div class="grid" id="productGrid"></div>
+      </div>
+    </section>
+
+    <section id="training" class="alt">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Software Training Programs</h2>
+            <p class="section-sub">Practical, project-first classes when ready software does not fit your goal or you want to build apps yourself.</p>
+          </div>
+        </div>
+        <div class="grid" id="trainingGrid"></div>
+      </div>
+    </section>
+
+    <section id="enquiry">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Product &amp; Training Enquiry</h2>
+            <p class="section-sub">Share your requirement below. Submit opens a pre-filled email to us, or copy the formatted message in one click.</p>
+          </div>
+        </div>
+
+        <div class="enquiry-layout">
+          <div class="info-box">
+            <div><strong>Business Name:</strong><br />3S Tech &amp; Academy</div>
+            <div><strong>Email:</strong><br /><a href="mailto:3stechacademy@gmail.com">3stechacademy@gmail.com</a></div>
+            <div><strong>Location:</strong><br />Kovur, Chennai, Tamil Nadu, India</div>
+            <div><strong>How It Works:</strong><br />Send your product or batch enquiry with your phone number. We reply with demo timing, quotation, and setup steps.</div>
+          </div>
+
+          <form id="enquiryForm">
+            <div class="form-row">
+              <div>
+                <label for="fullName">Full Name *</label>
+                <input id="fullName" type="text" required placeholder="Your name" />
+              </div>
+              <div>
+                <label for="phone">Phone / WhatsApp Number *</label>
+                <input id="phone" type="tel" required pattern="[0-9+\-\s]{8,15}" placeholder="+91 98XXXXXXXX" />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div>
+                <label for="email">Your Email *</label>
+                <input id="email" type="email" required placeholder="you@example.com" />
+              </div>
+              <div>
+                <label for="enquiryType">Enquiry Type *</label>
+                <select id="enquiryType">
+                  <option value="Buy Software Product">Buy Software Product</option>
+                  <option value="Request Live Demo">Request Live Demo</option>
+                  <option value="Custom Software Modification">Custom Software Modification</option>
+                  <option value="Software Training Batch">Software Training Batch</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label for="selectedItem">Product / Course Name</label>
+              <input id="selectedItem" type="text" placeholder="Choose a card above or type a name" />
+            </div>
+
+            <div>
+              <label for="message">Requirement Details *</label>
+              <textarea id="message" rows="4" required placeholder="Tell us your business need, number of users, or preferred training timing"></textarea>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-gold">Send Email Enquiry</button>
+              <button type="button" class="btn btn-light" id="copyBtn">Copy Message</button>
+            </div>
+
+            <div id="formNotice" class="notice" role="status"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      &copy; <span id="year"></span> 3S Tech &amp; Academy &bull; 3stechacademy@gmail.com
+    </div>
+  </footer>
+
+  <script>
+    const OWNER_EMAIL = "3stechacademy@gmail.com";
+
+    // ADD OR EDIT YOUR SOFTWARE PRODUCTS RIGHT HERE LATER
+    const PRODUCTS = [
+      {
+        name: "School Fee Alert & Reminder System",
+        category: "Web App",
+        status: "Ready for Demo",
+        price: "Request Quote",
+        summary: "Manage pending student fee lists from spreadsheet uploads and organize parent reminders.",
+        features: [
+          "Excel sheet import for student fee records",
+          "Pending status tracking by class and term",
+          "Onboarding and staff walkthrough included"
+        ]
+      },
+      {
+        name: "Upcoming Product Slot",
+        category: "Coming Soon",
+        status: "In Preparation",
+        price: "Pre-Book",
+        summary: "Simple billing, product expiry tracking, pending lists, and daily/monthly sales summaries.",
+        features: [
+          "Fast invoice entry and pending balance list",
+          "Expiry alerts and daily sales totals",
+          "Runs smoothly in desktop and mobile browsers"
+        ]
+      },
+      // {
+      //   name: "Upcoming Product Slot",
+      //   category: "Coming Soon",
+      //   status: "In Preparation",
+      //   price: "Pre-Book",
+      //   summary: "Duplicate this block in PRODUCTS inside index.html whenever a new software tool is ready.",
+      //   features: [
+      //     "Custom branding for your business",
+      //     "Optional training session for your team",
+      //     "Direct setup support from Chennai"
+      //   ]
+      // }
+    ];
+
+    // ADD OR EDIT YOUR TRAINING COURSES HERE
+    const TRAINING = [
+      {
+        name: "Web Development Practical Track",
+        tag: "Training",
+        status: "Weekday / Weekend",
+        price: "Batch Fee",
+        summary: "Hands-on HTML, CSS, and JavaScript from fundamentals to publishing live on GitHub Pages.",
+        features: [
+          "Build real responsive pages step by step",
+          "Forms, DOM updates, and local data handling",
+          "Live doubt clearing and code review"
+        ]
+      },
+      {
+        name: "App & Backend Fundamentals",
+        tag: "Training",
+        status: "Weekday / Weekend",
+        price: "Batch Fee",
+        summary: "Connect web and mobile interfaces to Node.js APIs, databases, and deployment workflows.",
+        features: [
+          "REST API structure and database basics",
+          "Git workflow and hosting setup",
+          "Guided mini-project completion"
+        ]
+      }
+    ];
+
+    function selectForEnquiry(itemName, type) {
+      document.getElementById("selectedItem").value = itemName;
+      document.getElementById("enquiryType").value = type;
+      document.getElementById("enquiry").scrollIntoView({ behavior: "smooth" });
+      document.getElementById("fullName").focus({ preventScroll: true });
+    }
+
+    function renderProducts(category) {
+      const grid = document.getElementById("productGrid");
+      const list = category === "All"
+        ? PRODUCTS
+        : PRODUCTS.filter((p) => p.category === category);
+
+      grid.innerHTML = list.map((item) => `
+        <article class="card">
+          <div>
+            <div class="card-top">
+              <span class="tag">${item.category}</span>
+              <span class="status">${item.status}</span>
+            </div>
+            <h3>${item.name}</h3>
+            <p>${item.summary}</p>
+            <ul>
+              ${item.features.map((f) => `<li>${f}</li>`).join("")}
+            </ul>
+          </div>
+          <div class="card-foot">
+            <span class="price">${item.price}</span>
+            <button type="button" class="btn btn-primary" data-pick="${item.name}" data-type="Buy Software Product">Enquire</button>
+          </div>
+        </article>
+      `).join("");
+
+      grid.querySelectorAll("[data-pick]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          selectForEnquiry(btn.dataset.pick, btn.dataset.type);
+        });
+      });
+    }
+
+    function renderTraining() {
+      const grid = document.getElementById("trainingGrid");
+      grid.innerHTML = TRAINING.map((course) => `
+        <article class="card training">
+          <div>
+            <div class="card-top">
+              <span class="tag gold">${course.tag}</span>
+              <span class="status">${course.status}</span>
+            </div>
+            <h3>${course.name}</h3>
+            <p>${course.summary}</p>
+            <ul>
+              ${course.features.map((f) => `<li>${f}</li>`).join("")}
+            </ul>
+          </div>
+          <div class="card-foot">
+            <span class="price">${course.price}</span>
+            <button type="button" class="btn btn-gold" data-pick="${course.name}" data-type="Software Training Batch">Join / Ask</button>
+          </div>
+        </article>
+      `).join("");
+
+      grid.querySelectorAll("[data-pick]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          selectForEnquiry(btn.dataset.pick, btn.dataset.type);
+        });
+      });
+    }
+
+    function buildEnquiryText() {
+      const name = document.getElementById("fullName").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const type = document.getElementById("enquiryType").value;
+      const item = document.getElementById("selectedItem").value.trim() || "General";
+      const message = document.getElementById("message").value.trim();
+
+      return {
+        subject: `[3S Tech & Academy] ${type} - ${item}`,
+        body: [
+          `Name: ${name}`,
+          `Phone / WhatsApp: ${phone}`,
+          `Email: ${email}`,
+          `Enquiry Type: ${type}`,
+          `Product / Course: ${item}`,
+          "",
+          "Requirement:",
+          message
+        ].join("\n")
+      };
+    }
+
+    function showNotice(text) {
+      const box = document.getElementById("formNotice");
+      box.textContent = text;
+      box.classList.add("show");
+    }
+
+    document.getElementById("filterBar").addEventListener("click", (e) => {
+      const btn = e.target.closest(".filter-btn");
+      if (!btn) return;
+      document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderProducts(btn.dataset.category);
+    });
+
+    document.getElementById("enquiryForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const { subject, body } = buildEnquiryText();
+      window.location.href = `mailto:${OWNER_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      showNotice("Email draft opened for 3stechacademy@gmail.com. If your device has no mail app configured, click Copy Message and paste it into Gmail or WhatsApp.");
+    });
+
+    document.getElementById("copyBtn").addEventListener("click", async () => {
+      const { subject, body } = buildEnquiryText();
+      const fullText = `${subject}\n\n${body}`;
+      try {
+        await navigator.clipboard.writeText(fullText);
+        showNotice("Enquiry message copied. Paste it into Gmail (3stechacademy@gmail.com) or WhatsApp.");
+      } catch {
+        showNotice("Copy blocked by browser permissions. Select the text in the form or use Send Email Enquiry.");
+      }
+    });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+    renderProducts("All");
+    renderTraining();
+  </script>
+</body>
+</html>

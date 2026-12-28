@@ -524,51 +524,54 @@
             <div><strong>How It Works:</strong><br />Send your product or batch enquiry with your phone number. We reply with demo timing, quotation, and setup steps.</div>
           </div>
 
-          <form id="enquiryForm">
-            <div class="form-row">
-              <div>
-                <label for="fullName">Full Name *</label>
-                <input id="fullName" type="text" required placeholder="Your name" />
-              </div>
-              <div>
-                <label for="phone">Phone / WhatsApp Number *</label>
-                <input id="phone" type="tel" required pattern="[0-9+\-\s]{8,15}" placeholder="+91 98XXXXXXXX" />
-              </div>
-            </div>
+        <form id="enquiryForm" action="https://formsubmit.co" method="POST">
+          <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" />
 
-            <div class="form-row">
-              <div>
-                <label for="email">Your Email *</label>
-                <input id="email" type="email" required placeholder="you@example.com" />
-              </div>
-              <div>
-                <label for="enquiryType">Enquiry Type *</label>
-                <select id="enquiryType">
-                  <option value="Buy Software Product">Buy Software Product</option>
-                  <option value="Request Live Demo">Request Live Demo</option>
-                  <option value="Custom Software Modification">Custom Software Modification</option>
-                  <option value="Software Training Batch">Software Training Batch</option>
-                </select>
-              </div>
-            </div>
-
+          <div class="form-row">
             <div>
-              <label for="selectedItem">Product / Course Name</label>
-              <input id="selectedItem" type="text" placeholder="Choose a card above or type a name" />
+              <label for="fullName">Full Name *</label>
+              <input id="fullName" name="name" type="text" required placeholder="Your name" />
             </div>
-
             <div>
-              <label for="message">Requirement Details *</label>
-              <textarea id="message" rows="4" required placeholder="Tell us your business need, number of users, or preferred training timing"></textarea>
+              <label for="phone">Phone / WhatsApp Number *</label>
+              <input id="phone" name="phone" type="tel" required pattern="[0-9+\-\s]{8,15}" placeholder="+91 98XXXXXXXX" />
             </div>
+          </div>
 
-            <div class="form-actions">
-              <button type="submit" class="btn btn-gold">Send Email Enquiry</button>
-              <button type="button" class="btn btn-light" id="copyBtn">Copy Message</button>
+          <div class="form-row">
+            <div>
+              <label for="email">Your Email *</label>
+              <input id="email" name="email" type="email" required placeholder="you@example.com" />
             </div>
+            <div>
+              <label for="enquiryType">Enquiry Type *</label>
+              <select id="enquiryType" name="enquiry_type">
+                <option value="Buy Software Product">Buy Software Product</option>
+                <option value="Request Live Demo">Request Live Demo</option>
+                <option value="Custom Software Modification">Custom Software Modification</option>
+                <option value="Software Training Batch">Software Training Batch</option>
+              </select>
+            </div>
+          </div>
 
-            <div id="formNotice" class="notice" role="status"></div>
-          </form>
+          <div>
+            <label for="selectedItem">Product / Course Name</label>
+            <input id="selectedItem" name="product_or_course" type="text" placeholder="Choose a card above or type a name" />
+          </div>
+
+          <div>
+            <label for="message">Requirement Details *</label>
+            <textarea id="message" name="message" rows="4" required placeholder="Tell us your business need, number of users, or preferred training timing"></textarea>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-gold" id="submitBtn">Send Enquiry</button>
+            <button type="button" class="btn btn-light" id="copyBtn">Copy Message</button>
+          </div>
+
+          <div id="formNotice" class="notice" role="status"></div>
+        </form>
+
         </div>
       </div>
     </section>
@@ -757,12 +760,70 @@
       renderProducts(btn.dataset.category);
     });
 
-    document.getElementById("enquiryForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const { subject, body } = buildEnquiryText();
-      window.location.href = `mailto:${OWNER_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-      showNotice("Email draft opened for 3stechacademy@gmail.com. If your device has no mail app configured, click Copy Message and paste it into Gmail or WhatsApp.");
+document.getElementById("enquiryForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const submitBtn = document.getElementById("submitBtn");
+  const name = document.getElementById("fullName").value.trim();
+  const phone = document.getElementById("phone").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const type = document.getElementById("enquiryType").value;
+  const item = document.getElementById("selectedItem").value.trim() || "General";
+  const message = document.getElementById("message").value.trim();
+
+  const endpoint = [
+    "https:",
+    "",
+    "formsubmit.co",
+    "ajax",
+    OWNER_EMAIL
+  ].join("/");
+
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 12000);
+
+  submitBtn.disabled = true;
+  submitBtn.textContent = "Sending...";
+
+  try {
+    console.log(endpoint,' endpoint');
+    const res = await fetch(endpoint, {
+      method: "POST",
+      signal: controller.signal,
+      headers: {
+        "Content-Type": "application/json",
+        "Accept": "application/json"
+      },
+      body: JSON.stringify({
+        name,
+        phone,
+        email,
+        _replyto: email,
+        enquiry_type: type,
+        product_or_course: item,
+        message,
+        _subject: `[3S Tech & Academy] ${type} - ${item}`,
+        _template: "table",
+        _captcha: "false"
+      })
     });
+
+    const data = await res.json();
+    if (res.ok && String(data.success) !== "false") {
+      showNotice("Enquiry sent! Check 3stechacademy@gmail.com (including Spam for first-time activation).");
+      e.target.reset();
+    } else {
+      showNotice(data.message || "Could not send right now. Please click Copy Message.");
+    }
+  } catch (err) {
+    showNotice("Send error: " + (err.name === "AbortError" ? "Request timed out" : err.message));
+  } finally {
+    clearTimeout(timer);
+    submitBtn.disabled = false;
+    submitBtn.textContent = "Send Enquiry";
+  }
+});
+
+
 
     document.getElementById("copyBtn").addEventListener("click", async () => {
       const { subject, body } = buildEnquiryText();

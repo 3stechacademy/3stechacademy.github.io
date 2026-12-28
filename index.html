@@ -806,7 +806,7 @@ document.getElementById("enquiryForm").addEventListener("submit", async (e) => {
       const fullText = `${subject}\n\n${body}`;
       try {
         await navigator.clipboard.writeText(fullText);
-        showNotice("Enquiry message copied. Paste it into Gmail (3stechacademy@gmail.com) or WhatsApp.");
+        showNotice("Enquiry message copied. Paste it into Gmail (3stechacademy@gmail.com).");
       } catch {
         showNotice("Copy blocked by browser permissions. Select the text in the form or use Send Email Enquiry.");
       }

@@ -1,0 +1,17 @@
+{
+  "name": "3S Tech & Academy",
+  "short_name": "3S Tech",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#FAF8F5",
+  "theme_color": "#1B3687",
+  "icons": [
+    {
+      "src": "/logo/3s-favicon.png",
+      "sizes": "1024x1024",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

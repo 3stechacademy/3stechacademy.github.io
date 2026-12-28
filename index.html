@@ -760,68 +760,41 @@
       renderProducts(btn.dataset.category);
     });
 
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz4q48GzzfdYrv4ClqBIIvYAkXI9FDRU1CGdg0ZHjHRF6YlAqKCRyDYWaUxrgw7-bU-/exec";
+
 document.getElementById("enquiryForm").addEventListener("submit", async (e) => {
   e.preventDefault();
   const submitBtn = document.getElementById("submitBtn");
-  const name = document.getElementById("fullName").value.trim();
-  const phone = document.getElementById("phone").value.trim();
-  const email = document.getElementById("email").value.trim();
-  const type = document.getElementById("enquiryType").value;
-  const item = document.getElementById("selectedItem").value.trim() || "General";
-  const message = document.getElementById("message").value.trim();
 
-  const endpoint = [
-    "https:",
-    "",
-    "formsubmit.co",
-    "ajax",
-    OWNER_EMAIL
-  ].join("/");
-
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 12000);
+  const payload = {
+    name: document.getElementById("fullName").value.trim(),
+    phone: document.getElementById("phone").value.trim(),
+    email: document.getElementById("email").value.trim(),
+    enquiry_type: document.getElementById("enquiryType").value,
+    product_or_course: document.getElementById("selectedItem").value.trim() || "General",
+    message: document.getElementById("message").value.trim()
+  };
 
   submitBtn.disabled = true;
   submitBtn.textContent = "Sending...";
 
   try {
-    console.log(endpoint,' endpoint');
-    const res = await fetch(endpoint, {
+    await fetch(SCRIPT_URL, {
       method: "POST",
-      signal: controller.signal,
-      headers: {
-        "Content-Type": "application/json",
-        "Accept": "application/json"
-      },
-      body: JSON.stringify({
-        name,
-        phone,
-        email,
-        _replyto: email,
-        enquiry_type: type,
-        product_or_course: item,
-        message,
-        _subject: `[3S Tech & Academy] ${type} - ${item}`,
-        _template: "table",
-        _captcha: "false"
-      })
+      mode: "no-cors",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(payload)
     });
-
-    const data = await res.json();
-    if (res.ok && String(data.success) !== "false") {
-      showNotice("Enquiry sent! Check 3stechacademy@gmail.com (including Spam for first-time activation).");
-      e.target.reset();
-    } else {
-      showNotice(data.message || "Could not send right now. Please click Copy Message.");
-    }
+    showNotice("Enquiry sent! We received your message and will reply shortly.");
+    e.target.reset();
   } catch (err) {
-    showNotice("Send error: " + (err.name === "AbortError" ? "Request timed out" : err.message));
+    showNotice("Could not send right now (" + err.message + "). Please click Copy Message.");
   } finally {
-    clearTimeout(timer);
     submitBtn.disabled = false;
     submitBtn.textContent = "Send Enquiry";
   }
 });
+
 
 
 
